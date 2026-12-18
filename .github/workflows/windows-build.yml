@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust
-        uses: dtolny/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@stable
       - name: Cache Cargo
-        uses: Swatim-rust-cache@v2
+        uses: Swatinem/rust-cache@v2
       - name: Build release executable
         run: cargo build --release
       - name: Install Inno Setup
@@ -23,9 +23,9 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          & "C:\\Program Files (x86)\\Inno Setup 6\\ISCCS.exe" installer\\KeyDeck.iss
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\KeyDeck.iss
       - name: Upload build artifacts
-        uses: actions/upload-artifact@vd
+        uses: actions/upload-artifact@v4
         with:
           name: KeyDeck-Windows-x64
           path: |
